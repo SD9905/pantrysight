@@ -90,6 +90,8 @@ See [RESULTS.md](RESULTS.md). Short version: **10/10 safe outcomes** on the synt
 
 MIT, see [LICENSE](LICENSE). VisionPsy2-850M is licensed by Tether Data, S.A. de C.V. under Apache 2.0.
 
-## Demo video (local only)
+## Demo video
 
-`demo-video/pantrysight-demo.mp4` is an 82-second narrated screen recording of the local web app, including the ambiguous-date and cut-off-date tricky cases. It has not been uploaded anywhere. Rebuild it with `python -m pantrysight serve` running: `python demo-video/make_demo.py` (needs playwright, ffmpeg and edge-tts).
+Watch the demo on YouTube: [PantrySight demo](https://youtu.be/rqZTQYwSoGw).
+
+`demo-video/pantrysight-demo.mp4` is the same 82-second narrated screen recording of the local web app, including the ambiguous-date and cut-off-date tricky cases. Rebuild it with `python -m pantrysight serve` running: `python demo-video/make_demo.py` (needs playwright, ffmpeg and edge-tts).
