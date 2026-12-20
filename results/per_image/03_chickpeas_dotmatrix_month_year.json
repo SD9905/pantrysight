@@ -1,0 +1,89 @@
+{
+  "image": "samples/03_chickpeas_dotmatrix_month_year.png",
+  "reference_date": "2026-12-20",
+  "product_hint": "CHICKPEAS",
+  "visionpsy2": {
+    "transcription": "CHICKPEAS\nin brine · 400 g\nBest before end:\n06 2027\nL0412 08:31",
+    "model_id": "qvac/VisionPsy2-850M",
+    "prompt": "Transcribe every line of text visible in this image, one line per line. Keep the original spelling, numbers and punctuation.",
+    "device": "cpu",
+    "seconds": 3.05,
+    "input_tokens": 579,
+    "output_tokens": 40
+  },
+  "reading_from_model_text": {
+    "status": "ok",
+    "chosen": {
+      "text": "06 2027",
+      "kind": "month_year",
+      "iso": "2027-06-30",
+      "precision": "month",
+      "label": "best_before",
+      "date_type": "best_before",
+      "ambiguous": false,
+      "alternatives": [],
+      "inferred_year": false,
+      "line": "Best before end 06 2027",
+      "distractor": false
+    },
+    "candidates": [
+      {
+        "text": "06 2027",
+        "kind": "month_year",
+        "iso": "2027-06-30",
+        "precision": "month",
+        "label": "best_before",
+        "date_type": "best_before",
+        "ambiguous": false,
+        "alternatives": [],
+        "inferred_year": false,
+        "line": "Best before end 06 2027",
+        "distractor": false
+      }
+    ],
+    "days_left": 192,
+    "reasons": [
+      "Only month and year were printed; the end of that month is used."
+    ],
+    "question": null
+  },
+  "second_look": null,
+  "correction": null,
+  "final": {
+    "status": "ok",
+    "chosen": {
+      "text": "06 2027",
+      "kind": "month_year",
+      "iso": "2027-06-30",
+      "precision": "month",
+      "label": "best_before",
+      "date_type": "best_before",
+      "ambiguous": false,
+      "alternatives": [],
+      "inferred_year": false,
+      "line": "Best before end 06 2027",
+      "distractor": false
+    },
+    "candidates": [
+      {
+        "text": "06 2027",
+        "kind": "month_year",
+        "iso": "2027-06-30",
+        "precision": "month",
+        "label": "best_before",
+        "date_type": "best_before",
+        "ambiguous": false,
+        "alternatives": [],
+        "inferred_year": false,
+        "line": "Best before end 06 2027",
+        "distractor": false
+      }
+    ],
+    "days_left": 192,
+    "reasons": [
+      "Only month and year were printed; the end of that month is used."
+    ],
+    "question": null,
+    "status_text": "Good to keep"
+  }
+}

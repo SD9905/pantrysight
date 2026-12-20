@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.log
+scratch*
+demo-video/*.mp3
+demo-video/seg_*
+demo-video/frames/
+demo-video/raw/
+demo-video/narration.m4a

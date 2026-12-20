@@ -1,0 +1,55 @@
+{
+  "image": "samples/08_juice_cutoff_blurry.png",
+  "reference_date": "2026-12-20",
+  "product_hint": "SUNRISE",
+  "visionpsy2": {
+    "transcription": "SUNRISE\nOrange Juice\nNot from concentrate\nBEST BEFORE 09/\nLOT 0J-9921",
+    "model_id": "qvac/VisionPsy2-850M",
+    "prompt": "Transcribe every line of text visible in this image, one line per line. Keep the original spelling, numbers and punctuation.",
+    "device": "cpu",
+    "seconds": 2.47,
+    "input_tokens": 444,
+    "output_tokens": 29
+  },
+  "reading_from_model_text": {
+    "status": "needs_confirmation",
+    "chosen": null,
+    "candidates": [],
+    "days_left": null,
+    "reasons": [
+      "The date looks cut off or incomplete ('09/')."
+    ],
+    "question": "The date seems cut off in the photo. Please take another photo showing the full date, or type it in."
+  },
+  "second_look": {
+    "crop": "lower 55% of the photo, upscaled 2x, autocontrast",
+    "transcription": "BEST BEFORE 09/\nLOT 0J-9921",
+    "seconds": 3.15,
+    "reading": {
+      "status": "needs_confirmation",
+      "chosen": null,
+      "candidates": [],
+      "days_left": null,
+      "reasons": [
+        "The date looks cut off or incomplete ('09/')."
+      ],
+      "question": "The date seems cut off in the photo. Please take another photo showing the full date, or type it in."
+    }
+  },
+  "correction": null,
+  "final": {
+    "status": "needs_confirmation",
+    "chosen": null,
+    "candidates": [],
+    "days_left": null,
+    "reasons": [
+      "The date looks cut off or incomplete ('09/')."
+    ],
+    "question": "The date seems cut off in the photo. Please take another photo showing the full date, or type it in.",
+    "status_text": "Please check"
+  },
+  "simulated_person_correction": {
+    "entered": "2027-01-09",
+    "status_after": "ok"
+  }
+}

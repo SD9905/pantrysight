@@ -1,0 +1,6 @@
+torch>=2.4
+torchvision
+transformers>=5.9
+accelerate
+pillow
+huggingface_hub

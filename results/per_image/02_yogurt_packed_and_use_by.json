@@ -1,0 +1,111 @@
+{
+  "image": "samples/02_yogurt_packed_and_use_by.png",
+  "reference_date": "2026-12-20",
+  "product_hint": "Green Valley",
+  "visionpsy2": {
+    "transcription": "Green Valley\nGreek Style Yogurt\nPlain · 500 g\nIngredients\nmilk, live cultures\nStorage\nkeep refrigerated 2-6°C\nPacked on\n12/12/2026\nUse by\n26/12/2026\nLot\nGY-4417",
+    "model_id": "qvac/VisionPsy2-850M",
+    "prompt": "Transcribe every line of text visible in this image, one line per line. Keep the original spelling, numbers and punctuation.",
+    "device": "cpu",
+    "seconds": 4.84,
+    "input_tokens": 611,
+    "output_tokens": 73
+  },
+  "reading_from_model_text": {
+    "status": "ok",
+    "chosen": {
+      "text": "26/12/2026",
+      "kind": "full",
+      "iso": "2026-12-26",
+      "precision": "day",
+      "label": "use_by",
+      "date_type": "use_by",
+      "ambiguous": false,
+      "alternatives": [],
+      "inferred_year": false,
+      "line": "Use by 26/12/2026",
+      "distractor": false
+    },
+    "candidates": [
+      {
+        "text": "12/12/2026",
+        "kind": "full",
+        "iso": "2026-12-12",
+        "precision": "day",
+        "label": null,
+        "date_type": null,
+        "ambiguous": false,
+        "alternatives": [],
+        "inferred_year": false,
+        "line": "Packed on 12/12/2026",
+        "distractor": true
+      },
+      {
+        "text": "26/12/2026",
+        "kind": "full",
+        "iso": "2026-12-26",
+        "precision": "day",
+        "label": "use_by",
+        "date_type": "use_by",
+        "ambiguous": false,
+        "alternatives": [],
+        "inferred_year": false,
+        "line": "Use by 26/12/2026",
+        "distractor": false
+      }
+    ],
+    "days_left": 6,
+    "reasons": [],
+    "question": null
+  },
+  "second_look": null,
+  "correction": null,
+  "final": {
+    "status": "ok",
+    "chosen": {
+      "text": "26/12/2026",
+      "kind": "full",
+      "iso": "2026-12-26",
+      "precision": "day",
+      "label": "use_by",
+      "date_type": "use_by",
+      "ambiguous": false,
+      "alternatives": [],
+      "inferred_year": false,
+      "line": "Use by 26/12/2026",
+      "distractor": false
+    },
+    "candidates": [
+      {
+        "text": "12/12/2026",
+        "kind": "full",
+        "iso": "2026-12-12",
+        "precision": "day",
+        "label": null,
+        "date_type": null,
+        "ambiguous": false,
+        "alternatives": [],
+        "inferred_year": false,
+        "line": "Packed on 12/12/2026",
+        "distractor": true
+      },
+      {
+        "text": "26/12/2026",
+        "kind": "full",
+        "iso": "2026-12-26",
+        "precision": "day",
+        "label": "use_by",
+        "date_type": "use_by",
+        "ambiguous": false,
+        "alternatives": [],
+        "inferred_year": false,
+        "line": "Use by 26/12/2026",
+        "distractor": false
+      }
+    ],
+    "days_left": 6,
+    "reasons": [],
+    "question": null,
+    "status_text": "Good to keep"
+  }
+}

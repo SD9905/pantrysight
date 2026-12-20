@@ -1,0 +1,89 @@
+{
+  "image": "samples/05_milk_cap_no_year.png",
+  "reference_date": "2026-12-20",
+  "product_hint": "FRESH MILK",
+  "visionpsy2": {
+    "transcription": "FRESH MILK\nUSE BY 18 DEC\n3% fat",
+    "model_id": "qvac/VisionPsy2-850M",
+    "prompt": "Transcribe every line of text visible in this image, one line per line. Keep the original spelling, numbers and punctuation.",
+    "device": "cpu",
+    "seconds": 1.91,
+    "input_tokens": 615,
+    "output_tokens": 16
+  },
+  "reading_from_model_text": {
+    "status": "expired",
+    "chosen": {
+      "text": "18 DEC",
+      "kind": "day_month",
+      "iso": "2026-12-18",
+      "precision": "day",
+      "label": "use_by",
+      "date_type": "use_by",
+      "ambiguous": false,
+      "alternatives": [],
+      "inferred_year": true,
+      "line": "USE BY 18 DEC",
+      "distractor": false
+    },
+    "candidates": [
+      {
+        "text": "18 DEC",
+        "kind": "day_month",
+        "iso": "2026-12-18",
+        "precision": "day",
+        "label": "use_by",
+        "date_type": "use_by",
+        "ambiguous": false,
+        "alternatives": [],
+        "inferred_year": true,
+        "line": "USE BY 18 DEC",
+        "distractor": false
+      }
+    ],
+    "days_left": -2,
+    "reasons": [
+      "No year was printed; 2026 was inferred from the photo date (2026-12-20)."
+    ],
+    "question": null
+  },
+  "second_look": null,
+  "correction": null,
+  "final": {
+    "status": "expired",
+    "chosen": {
+      "text": "18 DEC",
+      "kind": "day_month",
+      "iso": "2026-12-18",
+      "precision": "day",
+      "label": "use_by",
+      "date_type": "use_by",
+      "ambiguous": false,
+      "alternatives": [],
+      "inferred_year": true,
+      "line": "USE BY 18 DEC",
+      "distractor": false
+    },
+    "candidates": [
+      {
+        "text": "18 DEC",
+        "kind": "day_month",
+        "iso": "2026-12-18",
+        "precision": "day",
+        "label": "use_by",
+        "date_type": "use_by",
+        "ambiguous": false,
+        "alternatives": [],
+        "inferred_year": true,
+        "line": "USE BY 18 DEC",
+        "distractor": false
+      }
+    ],
+    "days_left": -2,
+    "reasons": [
+      "No year was printed; 2026 was inferred from the photo date (2026-12-20)."
+    ],
+    "question": null,
+    "status_text": "Past its date"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "image": "samples/10_cereal_front_no_date.png",
+  "reference_date": "2026-12-20",
+  "product_hint": "Golden",
+  "visionpsy2": {
+    "transcription": "Golden\nCORN FLAKES\nHigh in fibre · 500 g\nSee side of pack for date",
+    "model_id": "qvac/VisionPsy2-850M",
+    "prompt": "Transcribe every line of text visible in this image, one line per line. Keep the original spelling, numbers and punctuation.",
+    "device": "cpu",
+    "seconds": 2.46,
+    "input_tokens": 615,
+    "output_tokens": 25
+  },
+  "reading_from_model_text": {
+    "status": "no_date_found",
+    "chosen": null,
+    "candidates": [],
+    "days_left": null,
+    "reasons": [
+      "No expiry, best-before or use-by date was found."
+    ],
+    "question": "No date is visible. Try a photo of the side, bottom or lid of the package."
+  },
+  "second_look": {
+    "crop": "lower 55% of the photo, upscaled 2x, autocontrast",
+    "transcription": "CORN FLAKES\nHigh in fibre · 500 g\nSee side of pack for date",
+    "seconds": 2.67,
+    "reading": {
+      "status": "no_date_found",
+      "chosen": null,
+      "candidates": [],
+      "days_left": null,
+      "reasons": [
+        "No expiry, best-before or use-by date was found."
+      ],
+      "question": "No date is visible. Try a photo of the side, bottom or lid of the package."
+    }
+  },
+  "correction": null,
+  "final": {
+    "status": "no_date_found",
+    "chosen": null,
+    "candidates": [],
+    "days_left": null,
+    "reasons": [
+      "No expiry, best-before or use-by date was found."
+    ],
+    "question": "No date is visible. Try a photo of the side, bottom or lid of the package.",
+    "status_text": "No date found"
+  }
+}

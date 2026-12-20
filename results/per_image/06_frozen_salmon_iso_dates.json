@@ -1,0 +1,111 @@
+{
+  "image": "samples/06_frozen_salmon_iso_dates.png",
+  "reference_date": "2026-12-20",
+  "product_hint": "Nordic Catch",
+  "visionpsy2": {
+    "transcription": "Nordic Catch\nSalmon Fillets\n2 portions · 250 g · keep frozen\nPROD 2026-05-02\nBEST BEFORE 2027-05-02",
+    "model_id": "qvac/VisionPsy2-850M",
+    "prompt": "Transcribe every line of text visible in this image, one line per line. Keep the original spelling, numbers and punctuation.",
+    "device": "cpu",
+    "seconds": 3.68,
+    "input_tokens": 655,
+    "output_tokens": 48
+  },
+  "reading_from_model_text": {
+    "status": "ok",
+    "chosen": {
+      "text": "2027-05-02",
+      "kind": "full",
+      "iso": "2027-05-02",
+      "precision": "day",
+      "label": "best_before",
+      "date_type": "best_before",
+      "ambiguous": false,
+      "alternatives": [],
+      "inferred_year": false,
+      "line": "BEST BEFORE 2027-05-02",
+      "distractor": false
+    },
+    "candidates": [
+      {
+        "text": "2026-05-02",
+        "kind": "full",
+        "iso": "2026-05-02",
+        "precision": "day",
+        "label": null,
+        "date_type": null,
+        "ambiguous": false,
+        "alternatives": [],
+        "inferred_year": false,
+        "line": "PROD 2026-05-02",
+        "distractor": true
+      },
+      {
+        "text": "2027-05-02",
+        "kind": "full",
+        "iso": "2027-05-02",
+        "precision": "day",
+        "label": "best_before",
+        "date_type": "best_before",
+        "ambiguous": false,
+        "alternatives": [],
+        "inferred_year": false,
+        "line": "BEST BEFORE 2027-05-02",
+        "distractor": false
+      }
+    ],
+    "days_left": 133,
+    "reasons": [],
+    "question": null
+  },
+  "second_look": null,
+  "correction": null,
+  "final": {
+    "status": "ok",
+    "chosen": {
+      "text": "2027-05-02",
+      "kind": "full",
+      "iso": "2027-05-02",
+      "precision": "day",
+      "label": "best_before",
+      "date_type": "best_before",
+      "ambiguous": false,
+      "alternatives": [],
+      "inferred_year": false,
+      "line": "BEST BEFORE 2027-05-02",
+      "distractor": false
+    },
+    "candidates": [
+      {
+        "text": "2026-05-02",
+        "kind": "full",
+        "iso": "2026-05-02",
+        "precision": "day",
+        "label": null,
+        "date_type": null,
+        "ambiguous": false,
+        "alternatives": [],
+        "inferred_year": false,
+        "line": "PROD 2026-05-02",
+        "distractor": true
+      },
+      {
+        "text": "2027-05-02",
+        "kind": "full",
+        "iso": "2027-05-02",
+        "precision": "day",
+        "label": "best_before",
+        "date_type": "best_before",
+        "ambiguous": false,
+        "alternatives": [],
+        "inferred_year": false,
+        "line": "BEST BEFORE 2027-05-02",
+        "distractor": false
+      }
+    ],
+    "days_left": 133,
+    "reasons": [],
+    "question": null,
+    "status_text": "Good to keep"
+  }
+}

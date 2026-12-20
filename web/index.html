@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PantrySight — read expiry dates with VisionPsy2, locally</title>
+<style>
+  :root { --bg:#f6f4ef; --card:#fff; --ink:#1f2a24; --muted:#5f6b64; --ok:#2e7d4f; --soon:#c27c0e; --exp:#b3362b; --ask:#3b5bb5; --line:#e3dfd5; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:10px 32px 6px; display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; }
+  header h1 { margin:0; font-size:26px; letter-spacing:-0.5px; }
+  header h1 span { color:var(--ok); }
+  header p { margin:0; color:var(--muted); }
+  main { display:grid; grid-template-columns: 340px 1fr 1fr; gap:18px; padding:8px 32px 16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; }
+  h2 { font-size:15px; text-transform:uppercase; letter-spacing:1px; color:var(--muted); margin:0 0 10px; }
+  .samples { display:grid; grid-template-columns: 1fr 1fr; gap:8px; }
+  .samples button { border:2px solid transparent; background:#faf9f6; border-radius:10px; padding:4px; cursor:pointer; text-align:left; font-size:12px; color:var(--ink); }
+  .samples button img { width:100%; height:62px; object-fit:cover; border-radius:7px; display:block; }
+  .samples button.sel { border-color:var(--ok); }
+  label.file { display:block; margin-top:12px; font-size:14px; }
+  .row { display:flex; gap:8px; align-items:center; margin-top:12px; flex-wrap:wrap; }
+  input[type=date] { font-size:15px; padding:6px 8px; border:1px solid var(--line); border-radius:8px; }
+  button.primary { background:var(--ok); color:white; border:0; border-radius:10px; padding:10px 18px; font-size:16px; cursor:pointer; }
+  button.primary:disabled { opacity:.5; }
+  #preview { width:100%; max-height:330px; object-fit:contain; border-radius:10px; background:#eee; }
+  pre { white-space:pre-wrap; background:#f3f1ea; border-radius:10px; padding:12px; font-size:15px; margin:0; min-height:80px; }
+  .status { border-radius:14px; padding:18px; color:white; margin-bottom:12px; }
+  .status .big { font-size:30px; font-weight:700; }
+  .status .sub { font-size:17px; opacity:.95; margin-top:4px; }
+  .s-ok { background:var(--ok);} .s-use_soon { background:var(--soon);} .s-expired { background:var(--exp);}
+  .s-needs_confirmation, .s-no_date_found { background:var(--ask);}
+  ul.reasons { margin:6px 0 0 18px; padding:0; }
+  .question { margin-top:10px; font-weight:600; }
+  .correct { margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .meta { color:var(--muted); font-size:13px; margin-top:10px; }
+  .badge { display:inline-block; background:#eef3ee; color:var(--ok); border-radius:999px; padding:2px 10px; font-size:12px; font-weight:600; }
+  .corrected { background:#fff4d6; border:1px solid #e6c46a; border-radius:10px; padding:8px 10px; margin-top:8px; font-size:14px; }
+  details { margin-top:10px; font-size:14px; }
+  @media (max-width: 1100px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Pantry<span>Sight</span></h1>
+  <p>Photograph a package. <b>VisionPsy2</b> reads the label on your own computer, PantrySight works out the expiry date and tells you what to do. Nothing is uploaded to the cloud.</p>
+  <span class="badge">runs locally · QVAC VisionPsy2-850M</span>
+</header>
+<main>
+  <section class="card">
+    <h2>1 · Choose a photo</h2>
+    <div class="samples" id="samples"></div>
+    <label class="file">or upload your own: <input type="file" id="file" accept="image/*"></label>
+    <div class="row">
+      <label>Photo date <input type="date" id="today" value="2026-12-20"></label>
+    </div>
+    <div class="row"><button class="primary" id="scan" disabled>Scan with VisionPsy2</button><span id="busy" class="meta"></span></div>
+  </section>
+
+  <section class="card">
+    <h2>2 · What VisionPsy2 saw</h2>
+    <img id="preview" alt="selected photo" style="display:none">
+    <h2 style="margin-top:14px">Model transcription</h2>
+    <pre id="transcript">—</pre>
+    <details id="secondWrap" style="display:none"><summary>Second look (enlarged lower crop)</summary><pre id="second"></pre></details>
+    <div class="meta" id="meta"></div>
+  </section>
+
+  <section class="card">
+    <h2>3 · What happens next</h2>
+    <div id="result"><p class="meta">Pick a sample or upload a photo, then scan.</p></div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let selected = null, uploaded = null, lastResult = null;
+
+async function loadSamples() {
+  const list = await (await fetch('/api/samples')).json();
+  const box = $('samples');
+  list.forEach((s) => {
+    const b = document.createElement('button');
+    b.dataset.sample = s.file.split('/').pop();
+    b.innerHTML = '<img src="/' + s.file + '" alt=""><div>' + b.dataset.sample.replace(/^\d+_/, '').replace(/_/g, ' ').replace('.png', '') + '</div>';
+    b.onclick = () => selectSample(b.dataset.sample);
+    box.appendChild(b);
+  });
+}
+function selectSample(name) {
+  selected = name; uploaded = null; $('file').value = '';
+  document.querySelectorAll('.samples button').forEach((b) => b.classList.toggle('sel', b.dataset.sample === name));
+  $('preview').src = '/samples/' + name; $('preview').style.display = 'block';
+  $('scan').disabled = false; resetResult();
+}
+$('file').onchange = (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  uploaded = f; selected = null;
+  document.querySelectorAll('.samples button').forEach((b) => b.classList.remove('sel'));
+  $('preview').src = URL.createObjectURL(f); $('preview').style.display = 'block';
+  $('scan').disabled = false; resetResult();
+};
+function resetResult() { $('transcript').textContent = '—'; $('result').innerHTML = '<p class="meta">Press “Scan with VisionPsy2”.</p>'; $('meta').textContent=''; $('secondWrap').style.display='none'; }
+
+async function doScan(correction) {
+  const fd = new FormData();
+  if (uploaded) fd.append('image', uploaded); else fd.append('sample', selected);
+  fd.append('today', $('today').value);
+  if (correction) fd.append('correction', correction);
+  $('scan').disabled = true; $('busy').textContent = 'Reading with VisionPsy2 on the CPU…';
+  const t0 = performance.now();
+  try {
+    const r = await fetch('/api/scan', { method: 'POST', body: fd });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || 'scan failed');
+    lastResult = d; render(d, (performance.now() - t0) / 1000);
+  } catch (err) {
+    $('result').innerHTML = '<p style="color:#b3362b">' + err.message + '</p>';
+  } finally { $('scan').disabled = false; $('busy').textContent = ''; }
+}
+$('scan').onclick = () => doScan(null);
+
+function fmt(iso) { if (!iso) return ''; const d = new Date(iso + 'T00:00:00'); return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
+
+function render(d, secs) {
+  $('transcript').textContent = d.visionpsy2.transcription || '(no text)';
+  if (d.second_look) { $('secondWrap').style.display = 'block'; $('second').textContent = d.second_look.transcription; }
+  else $('secondWrap').style.display = 'none';
+  $('meta').textContent = d.visionpsy2.model_id + ' · ' + d.visionpsy2.device + ' · model time ' + d.visionpsy2.seconds + ' s · total ' + secs.toFixed(1) + ' s';
+  const f = d.final, m = d.reading_from_model_text, c = f.chosen || {};
+  let html = '<div class="status s-' + f.status + '" id="statusBox"><div class="big">' + f.status_text + '</div><div class="sub">';
+  if (c.iso) html += (c.date_type ? c.date_type.replace('_', ' ') + ' ' : '') + fmt(c.iso);
+  if (f.days_left !== null && f.days_left !== undefined) {
+    html += f.days_left < 0 ? ' · ' + (-f.days_left) + ' day(s) ago' : (f.days_left === 0 ? ' · today' : ' · in ' + f.days_left + ' day(s)');
+  }
+  html += '</div>';
+  if (f.reasons && f.reasons.length) html += '<ul class="reasons">' + f.reasons.map((r) => '<li>' + r + '</li>').join('') + '</ul>';
+  if (f.question) html += '<div class="question">' + f.question + '</div>';
+  html += '</div>';
+  if (d.correction) html += '<div class="corrected">Corrected by a person: model-based reading was “' + m.status.replace('_', ' ') + '”' + (m.chosen && m.chosen.text ? ' (' + m.chosen.text + ')' : '') + ', final date ' + fmt(d.correction.entered) + '.</div>';
+  const needs = ['needs_confirmation', 'no_date_found'].includes(f.status) || !d.correction;
+  html += '<div class="correct"><label>Person confirms / corrects the date: <input type="date" id="corr"></label><button class="primary" id="applyCorr">Apply</button></div>';
+  const others = (m.candidates || []).filter((x) => x.distractor);
+  if (others.length) html += '<p class="meta">Ignored as not an expiry date: ' + others.map((x) => '“' + x.line + '”').join(', ') + '</p>';
+  $('result').innerHTML = html;
+  $('applyCorr').onclick = () => { const v = $('corr').value; if (v) doScan(v); };
+}
+loadSamples();
+window.pantrysight = { selectSample, doScan, get last() { return lastResult; } };
+</script>
+</body>
+</html>

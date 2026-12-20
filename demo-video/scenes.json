@@ -1,0 +1,88 @@
+{
+  "scenes": [
+    [
+      "01_intro",
+      null,
+      "PantrySight reads expiry dates from package photos for people who find small print hard to read. It runs fully on a normal computer with QVAC VisionPsy2, with no cloud and no cost."
+    ],
+    [
+      "02_clear",
+      "01_oat_drink_clear.png",
+      "VisionPsy2 transcribes the label, and PantrySight finds best before, the fourteenth of March 2027. The oat drink is good to keep, with 84 days left."
+    ],
+    [
+      "03_distractor",
+      "02_yogurt_packed_and_use_by.png",
+      "This yogurt shows two dates, packed on and use by. The app uses the use-by date, the twenty-sixth of December, and ignores the packed-on date."
+    ],
+    [
+      "04_expired",
+      "05_milk_cap_no_year.png",
+      "The milk cap says use by 18 December, with no year. PantrySight infers the year from the photo date and warns that the milk is past its date."
+    ],
+    [
+      "05_ambiguous",
+      "04_jam_ambiguous_date.png",
+      "A tricky case: EXP 03/04/27 could be the third of April or the fourth of March. Instead of guessing, the app asks a person to confirm."
+    ],
+    [
+      "06_corrected",
+      "CORRECT",
+      "The person checks the jar and confirms the third of April 2027. The correction is recorded next to the model's original reading."
+    ],
+    [
+      "07_cutoff",
+      "08_juice_cutoff_blurry.png",
+      "Another tricky case: the date is cut off by the edge of the photo, and the model reads only BEST BEFORE 09. PantrySight asks for another photo, or for the date to be typed in."
+    ],
+    [
+      "08_outro",
+      null,
+      "Across ten synthetic test photos, PantrySight reached a safe outcome every time. Setup steps, prompts and full results are in the repository. PantrySight, built with VisionPsy2."
+    ]
+  ],
+  "marks": [
+    [
+      "01_intro",
+      0.014813899993896484
+    ],
+    [
+      "02_clear",
+      11.43268871307373
+    ],
+    [
+      "03_distractor",
+      22.50479030609131
+    ],
+    [
+      "04_expired",
+      31.728885412216187
+    ],
+    [
+      "05_ambiguous",
+      41.097017765045166
+    ],
+    [
+      "06_corrected",
+      51.06511116027832
+    ],
+    [
+      "07_cutoff",
+      59.833205461502075
+    ],
+    [
+      "08_outro",
+      70.85730290412903
+    ]
+  ],
+  "durations": {
+    "01_intro": 10.536,
+    "02_clear": 10.272,
+    "03_distractor": 8.424,
+    "04_expired": 8.568,
+    "05_ambiguous": 9.168,
+    "06_corrected": 7.968,
+    "07_cutoff": 10.224,
+    "08_outro": 10.68
+  }
+}

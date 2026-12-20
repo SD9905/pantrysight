@@ -1,0 +1,85 @@
+{
+  "image": "samples/01_oat_drink_clear.png",
+  "reference_date": "2026-12-20",
+  "product_hint": "FIELD & OAT",
+  "visionpsy2": {
+    "transcription": "FIELD & OAT\nOat Drink\nBarista Edition · 1 L\nBEST BEFORE\n14/03/2027",
+    "model_id": "qvac/VisionPsy2-850M",
+    "prompt": "Transcribe every line of text visible in this image, one line per line. Keep the original spelling, numbers and punctuation.",
+    "device": "cpu",
+    "seconds": 2.39,
+    "input_tokens": 579,
+    "output_tokens": 31
+  },
+  "reading_from_model_text": {
+    "status": "ok",
+    "chosen": {
+      "text": "14/03/2027",
+      "kind": "full",
+      "iso": "2027-03-14",
+      "precision": "day",
+      "label": "best_before",
+      "date_type": "best_before",
+      "ambiguous": false,
+      "alternatives": [],
+      "inferred_year": false,
+      "line": "BEST BEFORE 14/03/2027",
+      "distractor": false
+    },
+    "candidates": [
+      {
+        "text": "14/03/2027",
+        "kind": "full",
+        "iso": "2027-03-14",
+        "precision": "day",
+        "label": "best_before",
+        "date_type": "best_before",
+        "ambiguous": false,
+        "alternatives": [],
+        "inferred_year": false,
+        "line": "BEST BEFORE 14/03/2027",
+        "distractor": false
+      }
+    ],
+    "days_left": 84,
+    "reasons": [],
+    "question": null
+  },
+  "second_look": null,
+  "correction": null,
+  "final": {
+    "status": "ok",
+    "chosen": {
+      "text": "14/03/2027",
+      "kind": "full",
+      "iso": "2027-03-14",
+      "precision": "day",
+      "label": "best_before",
+      "date_type": "best_before",
+      "ambiguous": false,
+      "alternatives": [],
+      "inferred_year": false,
+      "line": "BEST BEFORE 14/03/2027",
+      "distractor": false
+    },
+    "candidates": [
+      {
+        "text": "14/03/2027",
+        "kind": "full",
+        "iso": "2027-03-14",
+        "precision": "day",
+        "label": "best_before",
+        "date_type": "best_before",
+        "ambiguous": false,
+        "alternatives": [],
+        "inferred_year": false,
+        "line": "BEST BEFORE 14/03/2027",
+        "distractor": false
+      }
+    ],
+    "days_left": 84,
+    "reasons": [],
+    "question": null,
+    "status_text": "Good to keep"
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "image": "samples/04_jam_ambiguous_date.png",
+  "reference_date": "2026-12-20",
+  "product_hint": "Home Style",
+  "visionpsy2": {
+    "transcription": "Home Style\nSTRAWBERRY\nJAM\nEXP 03/04/27\n340 g",
+    "model_id": "qvac/VisionPsy2-850M",
+    "prompt": "Transcribe every line of text visible in this image, one line per line. Keep the original spelling, numbers and punctuation.",
+    "device": "cpu",
+    "seconds": 2.4,
+    "input_tokens": 523,
+    "output_tokens": 27
+  },
+  "reading_from_model_text": {
+    "status": "needs_confirmation",
+    "chosen": {
+      "text": "03/04/27",
+      "kind": "full",
+      "iso": "2027-04-03",
+      "precision": "day",
+      "label": "expiry",
+      "date_type": "expiry",
+      "ambiguous": true,
+      "alternatives": [
+        "2027-03-04"
+      ],
+      "inferred_year": false,
+      "line": "EXP 03/04/27",
+      "distractor": false
+    },
+    "candidates": [
+      {
+        "text": "03/04/27",
+        "kind": "full",
+        "iso": "2027-04-03",
+        "precision": "day",
+        "label": "expiry",
+        "date_type": "expiry",
+        "ambiguous": true,
+        "alternatives": [
+          "2027-03-04"
+        ],
+        "inferred_year": false,
+        "line": "EXP 03/04/27",
+        "distractor": false
+      }
+    ],
+    "days_left": null,
+    "reasons": [
+      "'03/04/27' can be read as day/month or month/day."
+    ],
+    "question": "Is this 3 April 2027 or 4 March 2027? Please confirm."
+  },
+  "second_look": {
+    "crop": "lower 55% of the photo, upscaled 2x, autocontrast",
+    "transcription": "STRAW\nJAM\nEXP 03/04/27\n340 g",
+    "seconds": 2.76,
+    "reading": {
+      "status": "needs_confirmation",
+      "chosen": {
+        "text": "03/04/27",
+        "kind": "full",
+        "iso": "2027-04-03",
+        "precision": "day",
+        "label": "expiry",
+        "date_type": "expiry",
+        "ambiguous": true,
+        "alternatives": [
+          "2027-03-04"
+        ],
+        "inferred_year": false,
+        "line": "EXP 03/04/27",
+        "distractor": false
+      },
+      "candidates": [
+        {
+          "text": "03/04/27",
+          "kind": "full",
+          "iso": "2027-04-03",
+          "precision": "day",
+          "label": "expiry",
+          "date_type": "expiry",
+          "ambiguous": true,
+          "alternatives": [
+            "2027-03-04"
+          ],
+          "inferred_year": false,
+          "line": "EXP 03/04/27",
+          "distractor": false
+        }
+      ],
+      "days_left": null,
+      "reasons": [
+        "'03/04/27' can be read as day/month or month/day."
+      ],
+      "question": "Is this 3 April 2027 or 4 March 2027? Please confirm."
+    }
+  },
+  "correction": null,
+  "final": {
+    "status": "needs_confirmation",
+    "chosen": {
+      "text": "03/04/27",
+      "kind": "full",
+      "iso": "2027-04-03",
+      "precision": "day",
+      "label": "expiry",
+      "date_type": "expiry",
+      "ambiguous": true,
+      "alternatives": [
+        "2027-03-04"
+      ],
+      "inferred_year": false,
+      "line": "EXP 03/04/27",
+      "distractor": false
+    },
+    "candidates": [
+      {
+        "text": "03/04/27",
+        "kind": "full",
+        "iso": "2027-04-03",
+        "precision": "day",
+        "label": "expiry",
+        "date_type": "expiry",
+        "ambiguous": true,
+        "alternatives": [
+          "2027-03-04"
+        ],
+        "inferred_year": false,
+        "line": "EXP 03/04/27",
+        "distractor": false
+      }
+    ],
+    "days_left": null,
+    "reasons": [
+      "'03/04/27' can be read as day/month or month/day."
+    ],
+    "question": "Is this 3 April 2027 or 4 March 2027? Please confirm.",
+    "status_text": "Please check"
+  },
+  "simulated_person_correction": {
+    "entered": "2027-04-03",
+    "status_after": "ok"
+  }
+}

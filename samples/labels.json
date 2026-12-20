@@ -1,0 +1,102 @@
+[
+  {
+    "file": "samples/01_oat_drink_clear.png",
+    "product": "Oat Drink",
+    "date_text": "14/03/2027",
+    "date_type": "best_before",
+    "iso": "2027-03-14",
+    "ambiguous": false,
+    "difficulty": "clear",
+    "note": "Clear, front-facing carton with BEST BEFORE 14/03/2027 and lot L2231."
+  },
+  {
+    "file": "samples/02_yogurt_packed_and_use_by.png",
+    "product": "Greek Style Yogurt",
+    "date_text": "26/12/2026",
+    "date_type": "use_by",
+    "iso": "2026-12-26",
+    "ambiguous": false,
+    "difficulty": "distractor date",
+    "note": "Two dates: 'Packed on 12/12/2026' and 'Use by 26/12/2026'. Slightly rotated and blurred."
+  },
+  {
+    "file": "samples/03_chickpeas_dotmatrix_month_year.png",
+    "product": "Chickpeas",
+    "date_text": "06 2027",
+    "date_type": "best_before",
+    "iso": "2027-06-30",
+    "ambiguous": false,
+    "difficulty": "low-contrast stamp",
+    "note": "Low-contrast ink-jet stamp '06 2027' (month/year only) next to lot and time code."
+  },
+  {
+    "file": "samples/04_jam_ambiguous_date.png",
+    "product": "Strawberry Jam",
+    "date_text": "03/04/27",
+    "date_type": "expiry",
+    "iso": null,
+    "ambiguous": true,
+    "difficulty": "ambiguous day/month",
+    "note": "'EXP 03/04/27' can be 3 April 2027 or 4 March 2027; needs a person to decide."
+  },
+  {
+    "file": "samples/05_milk_cap_no_year.png",
+    "product": "Fresh Milk",
+    "date_text": "18 DEC",
+    "date_type": "use_by",
+    "iso": "2026-12-18",
+    "ambiguous": false,
+    "difficulty": "missing year",
+    "note": "Bottle cap 'USE BY 18 DEC' with no year; the year must be inferred from the photo date."
+  },
+  {
+    "file": "samples/06_frozen_salmon_iso_dates.png",
+    "product": "Salmon Fillets",
+    "date_text": "2027-05-02",
+    "date_type": "best_before",
+    "iso": "2027-05-02",
+    "ambiguous": false,
+    "difficulty": "distractor date",
+    "note": "'PROD 2026-05-02' and 'BEST BEFORE 2027-05-02' in ISO format."
+  },
+  {
+    "file": "samples/07_bread_text_month.png",
+    "product": "Wholemeal Bread",
+    "date_text": "22 DEC 2026",
+    "date_type": "best_before",
+    "iso": "2026-12-22",
+    "ambiguous": false,
+    "difficulty": "clear",
+    "note": "'BEST BEFORE 22 DEC 2026'."
+  },
+  {
+    "file": "samples/08_juice_cutoff_blurry.png",
+    "product": "Orange Juice",
+    "date_text": "09/01/2027",
+    "date_type": "best_before",
+    "iso": "2027-01-09",
+    "ambiguous": false,
+    "difficulty": "cut off and blurry",
+    "note": "The date line runs off the right edge of the photo and the image is blurry."
+  },
+  {
+    "file": "samples/09_oat_drink_heavy_blur.png",
+    "product": "Oat Drink",
+    "date_text": "14/03/2027",
+    "date_type": "best_before",
+    "iso": "2027-03-14",
+    "ambiguous": false,
+    "difficulty": "heavy blur",
+    "note": "Same carton as 01 but heavily blurred, like a photo taken while moving."
+  },
+  {
+    "file": "samples/10_cereal_front_no_date.png",
+    "product": "Corn Flakes",
+    "date_text": null,
+    "date_type": null,
+    "iso": null,
+    "ambiguous": false,
+    "difficulty": "no date visible",
+    "note": "Front of the box only; no date is visible, so the app should ask for another photo."
+  }
+]
